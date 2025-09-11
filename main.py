@@ -25,6 +25,8 @@ from typing import List, Optional, Union
 
 
 
+import utils.transport
+import utils.session
 app = FastAPI(
     title="Daily Meeting Analysis API",
     description="APIs to analyze daily meeting documents (PDF/Excel), extract structured data, and return scores and recommendations about meetings.",
@@ -654,7 +656,7 @@ async def extract_meeting(
 
 
 @app.post("/extract_actions_meetings")
-async def extract_meeting_actions(
+async def extract_actions_meetings(
     request: Request,
     file: UploadFile = File(None),
     meeting_list: List[str] = Form(None),  # Accept multiple meetings
